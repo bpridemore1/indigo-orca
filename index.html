@@ -12,6 +12,9 @@
       Intake form: the only URL is data-intake-url on <body>.
       Every button marked data-intake is pointed at it by the script at the end of the page.
       Contact: brian@indigoorca.com
+      Photos in assets/img are files in this repo, not hotlinked.
+      firefighter-hose.jpg is Pexels photo 2030190. classroom-library.jpg is Pexels photo 34084877.
+      Both are under the Pexels License: commercial use, no attribution required.
     -->
     <link rel="canonical" href="https://indigoorca.com/" />
     <meta property="og:type" content="website" />
@@ -43,6 +46,13 @@
         --line-strong: #161513;
         --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
         --sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        --ivory: #fbf7f2;
+        --sand: #f6efe6;
+        --sand-deep: #f3ece3;
+        --ember: #9a3412;
+        --ember-deep: #6b2d1a;
+        --line-warm: #eadfce;
+        --shadow: 0 16px 36px rgba(62, 36, 16, 0.08);
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
@@ -102,7 +112,14 @@
       }
       nav.main a:hover { color: var(--purple); text-decoration: underline; }
 
-      .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+      .hero {
+        padding: 56px 0 64px;
+        border-bottom: 0;
+        background:
+          radial-gradient(ellipse at 100% 0%, rgba(154, 52, 18, 0.08), transparent 46%),
+          radial-gradient(ellipse at 0% 80%, rgba(59, 42, 158, 0.06), transparent 42%),
+          var(--ivory);
+      }
       .hero h1 {
         font-family: var(--serif); font-weight: 500; color: var(--ink);
         font-size: clamp(34px, 5vw, 48px); line-height: 1.16;
@@ -113,82 +130,163 @@
       }
       .hero p.direct { margin: 0 0 28px; }
       .hero p.who strong, .hero p.lede strong { color: var(--ink); font-weight: 600; }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+        gap: 28px 36px;
+        align-items: start;
+      }
       .quiet-facts {
-        display: flex; flex-wrap: wrap; gap: 8px 20px;
-        list-style: none; margin: 0 0 22px; padding: 0;
+        display: flex; flex-wrap: wrap; gap: 8px;
+        list-style: none; margin: 0 0 26px; padding: 0;
         font-size: 14px; color: var(--ink);
       }
-      .quiet-facts li { display: flex; align-items: center; gap: 8px; }
+      .quiet-facts li {
+        display: flex; align-items: center; gap: 8px;
+        background: #fff; border: 1px solid var(--line-warm);
+        border-radius: 999px; padding: 6px 12px; line-height: 1.35; font-weight: 600;
+      }
       .quiet-facts li::before {
         content: ""; width: 6px; height: 6px; border-radius: 50%;
         background: var(--purple); flex: 0 0 6px;
       }
       .hero-actions { display: flex; gap: 18px 22px; flex-wrap: wrap; align-items: center; }
       .btn {
-        display: inline-block; padding: 12px 18px; font-size: 15px; font-weight: 600;
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 12px 18px; font-size: 15px; font-weight: 600;
         line-height: 1.35; text-align: center; text-decoration: none;
-        border-radius: 2px; border: 1px solid transparent; max-width: 100%;
+        border-radius: 8px; border: 1px solid transparent; max-width: 100%;
       }
       .btn-primary { background: var(--purple); color: #fff; }
       .btn-primary:hover { background: var(--purple-deep); color: #fff; }
       .btn-primary:visited { color: #fff; }
+      .btn-primary:focus-visible { outline-color: var(--ink); }
+      .btn-light { background: #fff; color: var(--purple-deep); border-color: #fff; }
+      .btn-light:hover { background: #f6f1ea; color: var(--purple-deep); }
+      .btn-light:visited { color: var(--purple-deep); }
       .facts {
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 36px;
-        margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line);
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+        margin-top: 36px; padding-top: 0; border-top: 0;
       }
+      .fact {
+        background: #fff; border: 1px solid var(--line-warm); border-top: 4px solid var(--purple);
+        border-radius: 16px; padding: 16px 16px 18px;
+        box-shadow: 0 10px 26px rgba(62, 36, 16, 0.05);
+      }
+      .fact:nth-child(1) { border-top-color: var(--ember); }
+      .fact:nth-child(3) { border-top-color: var(--ink); }
       .fact .k {
         font-family: var(--serif); font-size: 18px; font-weight: 600;
         color: var(--ink); margin-bottom: 4px;
       }
       .fact .v { font-size: 15px; color: var(--text); line-height: 1.5; }
 
-      section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+      .icon, .icon path {
+        fill: none; stroke: currentColor; stroke-width: 1.5;
+        stroke-linecap: round; stroke-linejoin: round;
+      }
+      .icon { width: 22px; height: 22px; display: block; }
+
+      .photo { margin: 0; }
+      .photo img {
+        width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+        border-radius: 18px; border: 1px solid rgba(22, 21, 19, 0.08);
+        background: #efe6da; box-shadow: var(--shadow);
+      }
+      .photo figcaption {
+        margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--muted);
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+        gap: 22px 32px; align-items: center; margin-bottom: 28px;
+      }
+      .split .intro { margin-bottom: 0; }
+      .hero-grid > *, .split > *, .plan, .fact, .who-grid li, .trust-list li { min-width: 0; }
+
+      section { padding: 72px 0; border-bottom: 0; }
       .overline {
+        display: flex; align-items: center; gap: 10px;
         margin: 0 0 8px; font-size: 12px; font-weight: 600;
         letter-spacing: 0.16em; text-transform: uppercase; color: var(--purple);
+      }
+      .overline::before {
+        content: ""; width: 22px; height: 2px; border-radius: 2px; background: currentColor;
       }
       section h2 {
         font-family: var(--serif); font-weight: 500; font-size: 32px;
         line-height: 1.25; margin: 0 0 12px; color: var(--ink);
       }
-      section .intro { color: var(--text); max-width: 40em; margin: 0 0 32px; }
-      .band-tint { background: var(--tint); }
+      section .intro { color: var(--text); max-width: 40em; margin: 0 0 28px; }
+      .section-cta { margin-top: 22px; }
+      .band-sand { background: var(--sand); }
+      .band-deep { background: var(--sand-deep); }
+      .band-ivory { background: var(--ivory); }
+      .band-white { background: #fff; }
 
-      .guide { border-bottom: 1px solid var(--line); }
+      .trust { background: var(--purple-deep); color: #fbf7f2; padding: 40px 0 44px; }
+      .trust h2 { color: #fff; margin-bottom: 18px; }
+      .trust-list {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+        list-style: none; margin: 0; padding: 0;
+      }
+      .trust-list li {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 16px; padding: 16px;
+      }
+      .trust-icon {
+        width: 42px; height: 42px; border-radius: 12px; margin-bottom: 12px;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(255, 255, 255, 0.12); color: #fff;
+      }
+      .trust h3 {
+        font-family: var(--serif); font-size: 18px; font-weight: 600;
+        color: #fff; margin: 0 0 6px;
+      }
+      .trust p { margin: 0; color: #f4efe6; font-size: 15px; line-height: 1.5; }
+
+      .guide { background: var(--ember-deep); color: #fbf7f2; }
       .guide-inner {
         display: flex; align-items: center; justify-content: space-between;
-        gap: 16px 32px; padding-top: 28px; padding-bottom: 28px; flex-wrap: wrap;
+        gap: 16px 32px; padding-top: 32px; padding-bottom: 32px; flex-wrap: wrap;
       }
       .guide p {
         margin: 0; flex: 1 1 280px; max-width: 36em;
         font-family: var(--serif); font-size: 22px; font-weight: 500;
-        line-height: 1.35; color: var(--ink);
+        line-height: 1.35; color: #fbf7f2;
       }
       .guide .btn { flex: 0 1 auto; }
+      .band-indigo { background: var(--purple-deep); color: #fbf7f2; }
+      .band-indigo h2, .band-indigo p { color: #fbf7f2; }
+      .band-indigo .overline { color: #f8e2d4; }
+      .band-indigo a:not(.btn), .band-ember a:not(.btn) { color: #fff; }
+      .band-indigo a:not(.btn):hover, .band-ember a:not(.btn):hover { color: #f8e2d4; }
+      .band-indigo a:focus-visible, .band-ember a:focus-visible, .trust a:focus-visible {
+        outline-color: #fff;
+      }
 
-      .steps { position: relative; list-style: none; margin: 0; padding: 0; }
+      .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
       .step {
-        display: grid; grid-template-columns: 32px 1fr; gap: 8px 16px;
-        position: relative; padding: 0 0 28px; border: 0;
+        display: grid; grid-template-columns: 36px 1fr; gap: 12px 14px;
+        align-items: start; position: relative; padding: 16px 18px; border: 1px solid var(--line-warm);
+        background: #fff; border-radius: 16px;
+        box-shadow: 0 10px 28px rgba(62, 36, 16, 0.05);
       }
-      .step:not(:last-child)::before {
-        content: ""; position: absolute; left: 15px; top: 32px; bottom: 0;
-        width: 1px; background: var(--purple);
-      }
-      .step:last-child { padding-bottom: 0; }
       .step .num {
-        width: 32px; height: 32px; border-radius: 50%;
-        border: 1px solid var(--purple); background: var(--bg);
-        color: var(--purple); font-size: 14px; font-weight: 600;
+        width: 36px; height: 36px; border-radius: 50%; border: 0;
+        background: var(--ember); color: #fff; font-size: 15px; font-weight: 600;
         display: flex; align-items: center; justify-content: center;
-        position: relative; z-index: 1;
       }
-      .band-tint .step .num { background: var(--tint); }
+      .band-white .step .num { background: var(--purple); }
       .step h3 {
+        display: flex; align-items: flex-start; gap: 8px;
         font-family: var(--serif); font-size: 20px; font-weight: 600;
         margin: 2px 0 6px; color: var(--ink);
       }
-      .step p { margin: 0; color: var(--text); max-width: 40em; }
+      .step h3 .icon { width: 20px; height: 20px; margin-top: 4px; flex: none; color: var(--ember); }
+      .band-white .step h3 .icon { color: var(--purple); }
+      .step p { margin: 0; color: var(--text); max-width: 62em; }
       .step > div { min-width: 0; }
 
       .plans {
@@ -196,42 +294,65 @@
       }
       .plan {
         display: flex; flex-direction: column; align-items: flex-start;
-        background: #fff; border: 1px solid var(--line); padding: 22px 22px 20px;
+        background: #fff; border: 1px solid var(--line-warm); border-radius: 18px;
+        padding: 22px 22px 20px; box-shadow: var(--shadow);
       }
+      .plan-fire { background: #fff8f4; border-top: 6px solid var(--ember); }
+      .plan-erate { background: #f7f5fd; border-top: 6px solid var(--purple); }
+      .plan-mark {
+        width: 46px; height: 46px; border-radius: 14px; margin-bottom: 12px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .plan-fire .plan-mark { background: #f8e6da; color: var(--ember); }
+      .plan-erate .plan-mark { background: #e6e0f6; color: var(--purple); }
       .plan h3 {
         font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 0; color: var(--ink);
       }
       .plan .amt {
-        font-family: var(--serif); font-size: 44px; line-height: 1;
-        font-weight: 500; margin: 12px 0 0; color: var(--ink);
+        font-family: var(--serif); font-size: 48px; line-height: 1;
+        font-weight: 500; margin: 12px 0 0; color: var(--ink); letter-spacing: -0.02em;
       }
       .plan .amt .per {
-        font-family: var(--sans); font-size: 16px; font-weight: 600; margin-left: 6px;
+        font-family: var(--sans); font-size: 16px; font-weight: 600; margin-left: 4px;
+        letter-spacing: 0; color: var(--text);
       }
-      .plan .fine { margin: 10px 0 0; font-size: 15px; color: var(--muted); max-width: 22em; }
-      .plan .btn { margin-top: auto; padding-top: 12px; }
+      .plan .fine { margin: 10px 0 0; font-size: 15px; color: var(--text); max-width: 26em; }
+      .plan .btn { margin-top: auto; width: 100%; }
       .includes { list-style: none; margin: 0; padding: 0; }
       .plan .includes { width: 100%; margin-top: 16px; }
       .includes li {
-        margin: 0; padding: 8px 0 8px 16px; position: relative;
-        border-top: 1px solid var(--line); color: var(--text); font-size: 15px;
+        display: flex; gap: 10px; align-items: flex-start;
+        margin: 0; padding: 10px 0; position: relative;
+        border-top: 1px solid var(--line-warm); color: var(--text); font-size: 15px;
       }
-      .includes li:last-child { border-bottom: 1px solid var(--line); }
-      .includes li::before {
-        content: ""; width: 6px; height: 6px; border-radius: 50%;
-        background: var(--purple); position: absolute; left: 0; top: 1.15em;
-      }
+      .includes li:last-child { border-bottom: 1px solid var(--line-warm); }
+      .check { width: 18px; height: 18px; margin-top: 3px; flex: 0 0 auto; }
+      .plan-fire .check { color: var(--ember); }
+      .plan-erate .check { color: var(--purple); }
       .includes strong { color: var(--ink); font-weight: 600; }
       .addons {
-        margin: 16px 0 0; color: var(--text); max-width: 40em;
+        margin: 16px 0 18px; color: var(--text); max-width: none; width: 100%;
+        border-radius: 12px; padding: 12px 14px;
       }
+      .plan-fire .addons { background: #f8e6da; }
+      .plan-erate .addons { background: #ece7f8; }
       .addons strong { color: var(--ink); font-weight: 600; }
-      .plan-note { margin: 16px 0 0; max-width: 40em; color: var(--text); font-size: 15px; }
+      .plan-note { margin: 16px 0 0; max-width: 42em; color: var(--text); font-size: 15px; }
 
       .who-grid {
-        display: grid; grid-template-columns: 1fr 1fr; gap: 22px 36px;
-        list-style: none; margin: 0 0 28px; padding: 0;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+        list-style: none; margin: 0 0 22px; padding: 0;
       }
+      .who-grid li {
+        background: #fff; border: 1px solid var(--line-warm); border-radius: 16px;
+        padding: 18px 18px 20px; box-shadow: 0 10px 26px rgba(62, 36, 16, 0.05);
+      }
+      .who-icon {
+        width: 42px; height: 42px; border-radius: 12px; margin-bottom: 12px;
+        display: flex; align-items: center; justify-content: center;
+        background: #f8e6da; color: var(--ember);
+      }
+      .who-library .who-icon, .who-school .who-icon { background: #ece7f8; color: var(--purple); }
       .who-grid h3 {
         font-family: var(--serif); font-size: 20px; font-weight: 600;
         margin: 0 0 4px; color: var(--ink);
@@ -239,41 +360,64 @@
       .who-grid p { margin: 0; color: var(--text); }
       .later {
         margin: 0; max-width: 40em; padding: 14px 0 0;
-        border-top: 1px solid var(--line); color: var(--muted);
+        border-top: 1px solid var(--line-warm); color: var(--muted);
       }
       .later strong { color: var(--ink); font-weight: 600; }
 
       .founder { display: flex; gap: 20px; align-items: flex-start; margin: 0 0 1.15em; }
       .founder-slot {
-        flex: 0 0 76px; width: 76px; height: 76px; border-radius: 50%;
+        flex: 0 0 96px; width: 96px; height: 96px; border-radius: 50%;
         object-fit: cover; border: 1px solid var(--purple); display: block;
       }
       .founder p { margin: 0; }
-      #about { padding: 96px 0; }
-      #about .note-grid { display: block; max-width: 38em; }
+      #about { padding: 72px 0; }
+      #about .note-grid {
+        display: block; max-width: 40em; background: #fff;
+        border: 1px solid var(--line-warm); border-radius: 18px;
+        padding: 22px 22px 8px; box-shadow: var(--shadow);
+      }
       #about .note-grid p {
         font-family: var(--serif); font-size: 20px; line-height: 1.65;
         color: var(--ink); margin: 0 0 1.15em; max-width: none;
       }
       #about .note-grid p strong { font-weight: 600; }
 
-      .faq-item { border-top: 1px solid var(--line); padding: 20px 0; }
-      .faq-item:last-child { border-bottom: 1px solid var(--line); }
+      .faq-list { display: grid; gap: 12px; }
+      .faq-item {
+        background: #fff; border: 1px solid var(--line-warm); border-radius: 16px;
+        padding: 18px 18px 20px;
+        box-shadow: 0 8px 22px rgba(62, 36, 16, 0.04);
+      }
       .faq-item h3 {
         font-family: var(--serif); font-size: 20px; font-weight: 600;
         margin: 0 0 6px; color: var(--ink);
       }
-      .faq-item p { margin: 0; color: var(--text); max-width: 42em; }
+      .faq-item p { margin: 0; color: var(--text); max-width: 62em; }
       .faq-item p + p { margin-top: 10px; }
+      .faq-item a { overflow-wrap: anywhere; }
 
-      #start p { color: var(--text); max-width: 40em; margin: 0 0 18px; }
+      #start p { color: #fbf7f2; max-width: 40em; margin: 0 0 18px; }
       #start p.reassure { margin: 22px 0 0; }
 
-      footer.site { padding: 36px 0 56px; border-top: 1px solid var(--line-strong); }
+      footer.site { padding: 36px 0 56px; border-top: 1px solid var(--line-strong); background: var(--bg); }
       .footer-inner { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
       footer.site p { color: var(--text); font-size: 14px; margin: 0 0 8px; max-width: 46em; }
       footer.site a:hover { color: var(--purple-deep); }
+      .skip {
+        position: absolute; left: 12px; top: 8px; z-index: 5;
+        padding: 8px 12px; background: #fff; color: var(--purple-deep);
+        font-weight: 600; border-radius: 8px; transform: translateY(-150%);
+      }
+      .skip:focus { transform: none; }
 
+      @media (max-width: 860px) {
+        .hero-grid, .split, .plans, .facts { grid-template-columns: 1fr; }
+        .who-grid, .trust-list { grid-template-columns: 1fr 1fr; }
+        .guide-inner { align-items: stretch; }
+        .guide .btn, .hero-actions .btn, .section-cta .btn, .plan .btn, #start .btn {
+          display: flex; align-items: center; justify-content: center; width: 100%;
+        }
+      }
       @media (max-width: 720px) {
         body { font-size: 16px; }
         .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
@@ -305,12 +449,16 @@
         }
         footer.site { padding: 32px 0 48px; }
       }
+      @media (max-width: 560px) {
+        .trust-list { grid-template-columns: 1fr; }
+      }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
       }
-    </style>
+</style>
   </head>
   <body id="top" data-intake-url="https://form.jotform.com/263323513716049">
+    <a class="skip" href="#main">Skip to content</a>
     <header class="site">
       <div class="wrap header-inner">
         <a class="brand" href="#top">
@@ -331,7 +479,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <div class="hero">
         <div class="wrap">
           <h1>Funding help for volunteer fire departments, rural EMS, small libraries, and schools.</h1>
@@ -340,21 +488,29 @@
             <li>E-rate: $129/mo or $1,290/yr</li>
             <li>Flat fees. No percentage of funding</li>
           </ul>
-          <p class="lede">
+          <div class="hero-grid">
+            <div>
+              <p class="lede">
             Fire and EMS: two grant applications drafted per year, plus monthly matched-grant alerts and deadline tracking.
             Libraries and schools: your full yearly E-rate filing cycle, handled.
             The applicant reviews, submits and owns every filing.
           </p>
-          <p class="who">
+              <p class="who">
             For <strong>volunteer, combination, and small career fire departments</strong>, rural EMS, small libraries, and private and charter schools.
             Each plan is a 12-month minimum. Prepay is 2 months free versus monthly.
           </p>
-          <p class="direct">
+              <p class="direct">
             You work with Brian, the founder, at
             <a href="mailto:brian@indigoorca.com">brian@indigoorca.com</a>.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
+              <div class="hero-actions">
+                <a class="btn btn-primary" data-intake href="https://form.jotform.com/263323513716049">Get a free funding check</a>
+              </div>
+            </div>
+            <figure class="photo">
+              <img src="assets/img/firefighter-hose.jpg" width="1200" height="800" alt="A firefighter seen from behind, wearing a yellow helmet and air pack, spraying water from a hose." fetchpriority="high" decoding="async" />
+              <figcaption>A department member reviews and submits.</figcaption>
+            </figure>
           </div>
           <div class="facts">
             <div class="fact">
@@ -373,7 +529,35 @@
         </div>
       </div>
 
-      <section id="fire" class="band-tint">
+      <section class="trust" aria-labelledby="trust-title">
+        <div class="wrap">
+          <h2 id="trust-title">Flat fees. You file.</h2>
+          <ul class="trust-list">
+            <li>
+              <div class="trust-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
+              <h3>Flat fee</h3>
+              <p>We never take a percentage of a grant award or of E-rate funding.</p>
+            </li>
+            <li>
+              <div class="trust-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
+              <h3>You file</h3>
+              <p>The applicant reviews, submits and owns every filing.</p>
+            </li>
+            <li>
+              <div class="trust-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.75 9.75l4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
+              <h3>No contingency fees</h3>
+              <p>A denial is not a reason we keep a share of anything.</p>
+            </li>
+            <li>
+              <div class="trust-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg></div>
+              <h3>Deadline tracking</h3>
+              <p>Fire grants include a deadline calendar. E-rate includes the 28-day competitive bidding wait before a provider is selected.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="fire" class="band-sand">
         <div class="wrap">
           <p class="overline">Fire and EMS</p>
           <h2>Two grant applications a year</h2>
@@ -382,63 +566,77 @@
             <li class="step">
               <div class="num">1</div>
               <div>
-                <h3>Match</h3>
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>Match</h3>
                 <p>We find grants you qualify for and send them as monthly matched-grant alerts, with a deadline calendar. The free funding check for a fire department includes five of those matches. Drafting is separate, and the plan covers two applications a year.</p>
               </div>
             </li>
             <li class="step">
               <div class="num">2</div>
               <div>
-                <h3>Draft</h3>
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>Draft</h3>
                 <p>We draft two applications a year with you: one federal (AFG, SAFER, or FP&amp;S) and one state, corporate, or foundation application. AI speeds up the search and the first draft. A person at Indigo Orca works the narrative, the budget, and the attachments with your point of contact. Extra applications are paid add-ons.</p>
               </div>
             </li>
             <li class="step">
               <div class="num">3</div>
               <div>
-                <h3>You submit</h3>
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>You submit</h3>
                 <p>A department member reviews and submits, and the department owns it. The application, the award, and the relationship with the funder stay with you.</p>
               </div>
             </li>
           </ol>
+          <div class="section-cta">
+            <a class="btn btn-primary" data-intake href="https://form.jotform.com/263323513716049">Get a free funding check</a>
+          </div>
         </div>
       </section>
 
-      <section id="erate">
+      <section id="erate" class="band-white">
         <div class="wrap">
-          <p class="overline">E-rate</p>
-          <h2>The yearly E-rate filing cycle</h2>
-          <p class="intro">
+          <div class="split">
+            <div>
+              <p class="overline">E-rate</p>
+              <h2>The yearly E-rate filing cycle</h2>
+              <p class="intro">
             For small libraries and private and charter schools. $129 a month, with a 12-month minimum, or $1,290/yr — 2 months free versus monthly.
             A flat fee. Never a percentage of funding. We don’t sell internet service.
           </p>
+            </div>
+            <figure class="photo">
+              <img src="assets/img/classroom-library.jpg" width="1200" height="800" alt="An empty classroom with wooden desks facing green bookshelves filled with books." loading="lazy" decoding="async" />
+              <figcaption>You stay the applicant and the EPC account administrator.</figcaption>
+            </figure>
+          </div>
           <ol class="steps">
             <li class="step">
               <div class="num">1</div>
               <div>
-                <h3>Bid</h3>
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>Bid</h3>
                 <p>We prepare the Form 470 bid request with you and track the 28-day competitive bidding wait before a provider is selected.</p>
               </div>
             </li>
             <li class="step">
               <div class="num">2</div>
               <div>
-                <h3>Apply and answer review</h3>
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>Apply and answer review</h3>
                 <p>We draft the Form 471 and help answer USAC’s PIA review questions. Someone at the school or library certifies and submits in EPC.</p>
               </div>
             </li>
             <li class="step">
               <div class="num">3</div>
               <div>
-                <h3>Invoice, keep records, plan next year</h3>
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>Invoice, keep records, plan next year</h3>
                 <p>Form 486, BEAR and SPI reimbursement invoicing, changes and appeals, audit recordkeeping, and next-year planning. You stay the applicant and the EPC account administrator.</p>
               </div>
             </li>
           </ol>
+          <div class="section-cta">
+            <a class="btn btn-primary" data-intake href="https://form.jotform.com/263323513716049">Get a free funding check</a>
+          </div>
         </div>
       </section>
 
-      <section id="plan" class="band-tint">
+      <section id="plan" class="band-deep">
         <div class="wrap">
           <p class="overline">Plans</p>
           <h2>Two plans. Flat fees.</h2>
@@ -447,39 +645,41 @@
             No percentage of an award or of E-rate funding. No checkout on this page.
           </p>
           <div class="plans">
-            <article class="plan">
+            <article class="plan plan-fire">
+              <div class="plan-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/><path d="M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z"/></svg></div>
               <h3>Fire and EMS grants</h3>
               <p class="amt">$149<span class="per">/ month</span></p>
               <p class="fine">12-month minimum, or $1,490/yr — 2 months free versus monthly.</p>
               <ul class="includes">
-                <li><strong>1 federal application a year</strong> — FEMA AFG, SAFER, or FP&amp;S.</li>
-                <li><strong>1 state, corporate, or foundation application a year.</strong></li>
-                <li><strong>Monthly matched-grant alerts.</strong></li>
-                <li><strong>A deadline calendar.</strong></li>
-                <li><strong>Post-award reporting reminders.</strong></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>1 federal application a year</strong> — FEMA AFG, SAFER, or FP&amp;S.</span></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>1 state, corporate, or foundation application a year.</strong></span></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>Monthly matched-grant alerts.</strong></span></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>A deadline calendar.</strong></span></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>Post-award reporting reminders.</strong></span></li>
               </ul>
               <p class="addons">
                 <strong>Add-ons.</strong>
                 About $495 for each extra federal application.
                 About $149 for each extra smaller application.
               </p>
-              <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
+              <a class="btn btn-primary" data-intake href="https://form.jotform.com/263323513716049">Get a free funding check</a>
             </article>
-            <article class="plan">
+            <article class="plan plan-erate">
+              <div class="plan-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg></div>
               <h3>E-rate filing</h3>
               <p class="amt">$129<span class="per">/ month</span></p>
               <p class="fine">12-month minimum, or $1,290/yr — 2 months free versus monthly.</p>
               <ul class="includes">
-                <li><strong>Form 470</strong> and the 28-day competitive bidding wait.</li>
-                <li><strong>Form 471</strong> application.</li>
-                <li><strong>PIA review</strong> questions from USAC.</li>
-                <li><strong>Form 486</strong>, plus BEAR and SPI invoicing.</li>
-                <li><strong>Changes, appeals, audit records, and next-year planning.</strong></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>Form 470</strong> and the 28-day competitive bidding wait.</span></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>Form 471</strong> application.</span></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>PIA review</strong> questions from USAC.</span></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>Form 486</strong>, plus BEAR and SPI invoicing.</span></li>
+                <li><svg class="icon check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.75l6 6 9-13.5"/></svg><span><strong>Changes, appeals, audit records, and next-year planning.</strong></span></li>
               </ul>
               <p class="addons">
                 <strong>You stay the applicant</strong> and the EPC account administrator. We don’t sell internet service.
               </p>
-              <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
+              <a class="btn btn-primary" data-intake href="https://form.jotform.com/263323513716049">Get a free funding check</a>
             </article>
           </div>
           <p class="plan-note">
@@ -489,14 +689,14 @@
         </div>
       </section>
 
-      <aside class="guide" aria-label="Free funding check">
+      <aside class="guide band-ember" aria-label="Free funding check">
         <div class="wrap guide-inner">
           <p>Not sure which plan fits? Start with a free funding check.</p>
-          <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
+          <a class="btn btn-light" data-intake href="https://form.jotform.com/263323513716049">Get a free funding check</a>
         </div>
       </aside>
 
-      <section id="who">
+      <section id="who" class="band-ivory">
         <div class="wrap">
           <p class="overline">Who it’s for</p>
           <h2>Built for small staffs</h2>
@@ -504,27 +704,39 @@
             The desk is for the person who has the filing to do and no office that does it for them.
           </p>
           <ul class="who-grid">
-            <li>
+            <li class="who-fire">
+              <span class="who-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z"/><path d="M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z"/></svg></span>
+              
               <h3>Volunteer fire departments</h3>
               <p>The paperwork sits with a chief, a secretary, or whoever said yes.</p>
             </li>
-            <li>
+            <li class="who-fire">
+              <span class="who-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg></span>
+              
               <h3>Combination departments</h3>
               <p>Career staff and volunteers on one roster, and one thin administrative bench.</p>
             </li>
-            <li>
+            <li class="who-fire">
+              <span class="who-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg></span>
+              
               <h3>Small career departments</h3>
               <p>A career crew, and nobody whose job is grants.</p>
             </li>
-            <li>
+            <li class="who-fire">
+              <span class="who-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></span>
+              
               <h3>Rural EMS</h3>
               <p>Long miles, a small crew, and the same need for apparatus, gear, and staffing money.</p>
             </li>
-            <li>
+            <li class="who-library">
+              <span class="who-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg></span>
+              
               <h3>Small libraries</h3>
               <p>A director or a clerk who also has to file E-rate.</p>
             </li>
-            <li>
+            <li class="who-school">
+              <span class="who-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z"/></svg></span>
+              
               <h3>Private and charter schools</h3>
               <p>A small school that needs the yearly E-rate cycle filed, and does not buy internet from us.</p>
             </li>
@@ -536,7 +748,7 @@
         </div>
       </section>
 
-      <section id="about" class="band-tint">
+      <section id="about" class="band-sand">
         <div class="wrap">
           <p class="overline">About</p>
           <h2>A small desk, run by Brian</h2>
@@ -546,7 +758,7 @@
               You are not handed to an account team.
             </p>
             <div class="founder">
-              <img class="founder-slot" src="images/brian.jpg" width="76" height="76" alt="Brian, founder of Indigo Orca" />
+              <img class="founder-slot" loading="lazy" decoding="async" src="images/brian.jpg" width="96" height="96" alt="Brian, founder of Indigo Orca" />
               <p>
                 Brian answers
                 <a href="mailto:brian@indigoorca.com">brian@indigoorca.com</a>
@@ -565,7 +777,7 @@
         </div>
       </section>
 
-      <section id="faq">
+      <section id="faq" class="band-ivory">
         <div class="wrap">
           <p class="overline">Questions</p>
           <h2>Questions people ask</h2>
@@ -642,14 +854,14 @@
         </div>
       </section>
 
-      <section id="start" class="band-tint">
+      <section id="start" class="band-indigo">
         <div class="wrap">
           <p class="overline">Start here</p>
           <h2>Get a free funding check</h2>
           <p>
             Tell us whether you need fire grants or E-rate. For a fire department, the check includes five matched grants. Those are matches. The fire plan drafts two applications a year. For a library or school, we look at where you are in the E-rate cycle. There is no payment on this form.
           </p>
-          <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
+          <a class="btn btn-light" data-intake href="https://form.jotform.com/263323513716049">Get a free funding check</a>
           <p class="reassure">
             Or write Brian directly at <a href="mailto:brian@indigoorca.com">brian@indigoorca.com</a>.
           </p>
