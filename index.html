@@ -6,8 +6,8 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="favicon.png" type="image/png" sizes="32x32" />
-    <title>Indigo Orca — $149 a month for two grant applications a year</title>
-    <meta name="description" content="$149 a month drafts two grant applications a year for volunteer fire departments and rural EMS: one federal and one state, corporate, or foundation, plus monthly matches and a deadline calendar. Your department reviews, submits and owns every application." />
+    <title>Indigo Orca — Funding help for fire, EMS, libraries, and schools</title>
+    <meta name="description" content="Fire and EMS: $149 a month or $1,490 a year for two grant applications. Small libraries and private or charter schools: $129 a month or $1,290 a year for the yearly E-rate cycle. You review, submit, and own every filing." />
     <!--
       Intake form: the only URL is data-intake-url on <body>.
       Every button marked data-intake is pointed at it by the script at the end of the page.
@@ -15,18 +15,18 @@
     -->
     <link rel="canonical" href="https://indigoorca.com/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Indigo Orca — $149 a month for two grant applications a year" />
-    <meta property="og:description" content="$149 a month drafts two grant applications a year: one federal (AFG, SAFER, or FP&amp;S) and one state, corporate, or foundation, plus monthly matched-grant alerts and a deadline calendar. Extra applications are add-ons. Your department reviews, submits and owns every application." />
+    <meta property="og:title" content="Indigo Orca — Funding help for fire, EMS, libraries, and schools" />
+    <meta property="og:description" content="Fire and EMS: $149 a month or $1,490 a year, two grant applications. Libraries and schools: $129 a month or $1,290 a year for the yearly E-rate cycle. Flat fees, 2 months free if you prepay. You review, submit, and own every filing." />
     <meta property="og:url" content="https://indigoorca.com/" />
     <meta property="og:image" content="https://indigoorca.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Indigo Orca — $149 a month for two grant applications a year" />
+    <meta property="og:image:alt" content="Indigo Orca — fire grants $149 a month or $1,490 a year; E-rate $129 a month or $1,290 a year" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Indigo Orca — $149 a month for two grant applications a year" />
-    <meta name="twitter:description" content="$149 a month drafts two grant applications a year: one federal (AFG, SAFER, or FP&amp;S) and one state, corporate, or foundation, plus monthly matched-grant alerts and a deadline calendar. Extra applications are add-ons. Your department reviews, submits and owns every application." />
+    <meta name="twitter:title" content="Indigo Orca — Funding help for fire, EMS, libraries, and schools" />
+    <meta name="twitter:description" content="Fire and EMS: $149 a month or $1,490 a year, two grant applications. Libraries and schools: $129 a month or $1,290 a year for the yearly E-rate cycle. Flat fees, 2 months free if you prepay. You review, submit, and own every filing." />
     <meta name="twitter:image" content="https://indigoorca.com/og-image.png" />
-    <meta name="twitter:image:alt" content="Indigo Orca — $149 a month for two grant applications a year" />
+    <meta name="twitter:image:alt" content="Indigo Orca — fire grants $149 a month or $1,490 a year; E-rate $129 a month or $1,290 a year" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -191,27 +191,30 @@
       .step p { margin: 0; color: var(--text); max-width: 40em; }
       .step > div { min-width: 0; }
 
+      .plans {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch;
+      }
       .plan {
-        display: grid; grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
-        gap: 28px 48px; align-items: start;
-        background: #fff; border: 1px solid var(--line); padding: 28px 32px 26px;
+        display: flex; flex-direction: column; align-items: flex-start;
+        background: #fff; border: 1px solid var(--line); padding: 22px 22px 20px;
       }
       .plan h3 {
         font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 0; color: var(--ink);
       }
       .plan .amt {
-        font-family: var(--serif); font-size: 52px; line-height: 1;
+        font-family: var(--serif); font-size: 44px; line-height: 1;
         font-weight: 500; margin: 12px 0 0; color: var(--ink);
       }
       .plan .amt .per {
         font-family: var(--sans); font-size: 16px; font-weight: 600; margin-left: 6px;
       }
       .plan .fine { margin: 10px 0 0; font-size: 15px; color: var(--muted); max-width: 22em; }
-      .plan .btn { margin-top: 22px; }
+      .plan .btn { margin-top: auto; padding-top: 12px; }
       .includes { list-style: none; margin: 0; padding: 0; }
+      .plan .includes { width: 100%; margin-top: 16px; }
       .includes li {
-        margin: 0; padding: 12px 0 12px 18px; position: relative;
-        border-top: 1px solid var(--line); color: var(--text);
+        margin: 0; padding: 8px 0 8px 16px; position: relative;
+        border-top: 1px solid var(--line); color: var(--text); font-size: 15px;
       }
       .includes li:last-child { border-bottom: 1px solid var(--line); }
       .includes li::before {
@@ -292,9 +295,9 @@
         .hero { padding: 40px 0 36px; }
         .hero h1 { font-size: clamp(30px, 8vw, 38px); }
         section, #about { padding: 48px 0; }
-        .facts, .plan, .who-grid { grid-template-columns: 1fr; gap: 16px; }
+        .facts, .plans, .who-grid { grid-template-columns: 1fr; gap: 16px; }
         .plan { padding: 22px 18px 20px; }
-        .plan .amt { font-size: 44px; }
+        .plan .amt { font-size: 40px; }
         .guide-inner { align-items: stretch; }
         .guide p { font-size: 20px; }
         .guide .btn, .hero-actions .btn, .plan .btn, #start .btn {
@@ -312,18 +315,18 @@
       <div class="wrap header-inner">
         <a class="brand" href="#top">
           <img src="images/orca.svg" alt="" width="46" height="46" />
-          <span class="name">Indigo Orca<small>Grant desk</small></span>
+          <span class="name">Indigo Orca<small>Funding desk</small></span>
         </a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
           <span class="open-label">Menu</span>
           <span class="close-label">Close</span>
         </button>
         <nav id="site-nav" class="main" aria-label="Page sections">
-          <a href="#how">How it works</a>
-          <a href="#plan">The plan</a>
+          <a href="#fire">Fire grants</a>
+          <a href="#erate">E-rate</a>
+          <a href="#plan">Plans</a>
           <a href="#who">Who it’s for</a>
           <a href="#faq">Questions</a>
-          <a href="#about">About</a>
         </nav>
       </div>
     </header>
@@ -331,55 +334,56 @@
     <main>
       <div class="hero">
         <div class="wrap">
-          <h1>$149 a month: two grant applications drafted for you each year.</h1>
+          <h1>Funding help for volunteer fire departments, rural EMS, small libraries, and schools.</h1>
           <ul class="quiet-facts">
-            <li>1 federal and 1 smaller application</li>
-            <li>Extra applications are add-ons</li>
-            <li>$1,490/yr, 2 months free versus monthly</li>
+            <li>Fire: $149/mo or $1,490/yr</li>
+            <li>E-rate: $129/mo or $1,290/yr</li>
+            <li>Flat fees. No percentage of funding</li>
           </ul>
           <p class="lede">
-            One federal application (AFG, SAFER, or FP&amp;S) and one state, corporate, or foundation application, plus monthly matched-grant alerts and a deadline calendar. Extra applications are paid add-ons.
-            Your department reviews, submits and owns every application.
+            Fire and EMS: two grant applications drafted per year, plus monthly matched-grant alerts and deadline tracking.
+            Libraries and schools: your full yearly E-rate filing cycle, handled.
+            The applicant reviews, submits and owns every filing.
           </p>
           <p class="who">
-            For <strong>volunteer, combination, and small career fire departments</strong>,
-            and for rural EMS. A 12-month minimum. AI helps us search and draft those two. A person works each application with you.
+            For <strong>volunteer, combination, and small career fire departments</strong>, rural EMS, small libraries, and private and charter schools.
+            Each plan is a 12-month minimum. Prepay is 2 months free versus monthly.
           </p>
           <p class="direct">
             You work with Brian, the founder, at
             <a href="mailto:brian@indigoorca.com">brian@indigoorca.com</a>.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" data-intake href="#top">Get a free grant readiness check + 5 matched grants</a>
+            <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
           </div>
           <div class="facts">
             <div class="fact">
-              <div class="k">Match</div>
-              <div class="v">Monthly matched-grant alerts and a deadline calendar. The free check includes five matches.</div>
+              <div class="k">Fire grants</div>
+              <div class="v">Two applications a year: one federal (AFG, SAFER, or FP&amp;S) and one state, corporate, or foundation. Extra applications are paid add-ons.</div>
             </div>
             <div class="fact">
-              <div class="k">Draft</div>
-              <div class="v">Two applications a year: one federal, and one state, corporate, or foundation. Further applications are paid add-ons.</div>
+              <div class="k">E-rate</div>
+              <div class="v">The yearly filing cycle, from the Form 470 through invoicing. You stay the applicant. We don’t sell internet service.</div>
             </div>
             <div class="fact">
-              <div class="k">You submit</div>
-              <div class="v">Your department reviews, submits and owns every application.</div>
+              <div class="k">You file</div>
+              <div class="v">The applicant reviews, submits and owns every filing.</div>
             </div>
           </div>
         </div>
       </div>
 
-      <section id="how" class="band-tint">
+      <section id="fire" class="band-tint">
         <div class="wrap">
-          <p class="overline">How it works</p>
-          <h2>How it works</h2>
+          <p class="overline">Fire and EMS</p>
+          <h2>Two grant applications a year</h2>
           <p class="intro">Three steps. The plan drafts two applications a year. We do not submit them, and we do not put our name on the award.</p>
           <ol class="steps">
             <li class="step">
               <div class="num">1</div>
               <div>
                 <h3>Match</h3>
-                <p>We find grants you qualify for and send them as monthly matched-grant alerts, with a deadline calendar. The free readiness check includes five of those matches. Drafting is separate, and the plan covers two applications a year.</p>
+                <p>We find grants you qualify for and send them as monthly matched-grant alerts, with a deadline calendar. The free funding check for a fire department includes five of those matches. Drafting is separate, and the plan covers two applications a year.</p>
               </div>
             </li>
             <li class="step">
@@ -400,22 +404,53 @@
         </div>
       </section>
 
-      <section id="plan">
+      <section id="erate">
         <div class="wrap">
-          <p class="overline">The plan</p>
-          <h2>One plan for a year of grant work</h2>
+          <p class="overline">E-rate</p>
+          <h2>The yearly E-rate filing cycle</h2>
           <p class="intro">
-            $149 a month, with a 12-month minimum, or $1,490/yr — 2 months free versus monthly.
-            The year includes two drafted applications. No percentage of the award. No checkout on this page.
+            For small libraries and private and charter schools. $129 a month, with a 12-month minimum, or $1,290/yr — 2 months free versus monthly.
+            A flat fee. Never a percentage of funding. We don’t sell internet service.
           </p>
-          <article class="plan">
-            <div class="plan-main">
-              <h3>Grant desk</h3>
+          <ol class="steps">
+            <li class="step">
+              <div class="num">1</div>
+              <div>
+                <h3>Bid</h3>
+                <p>We prepare the Form 470 bid request with you and track the 28-day competitive bidding wait before a provider is selected.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">2</div>
+              <div>
+                <h3>Apply and answer review</h3>
+                <p>We draft the Form 471 and help answer USAC’s PIA review questions. Someone at the school or library certifies and submits in EPC.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="num">3</div>
+              <div>
+                <h3>Invoice, keep records, plan next year</h3>
+                <p>Form 486, BEAR and SPI reimbursement invoicing, changes and appeals, audit recordkeeping, and next-year planning. You stay the applicant and the EPC account administrator.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="plan" class="band-tint">
+        <div class="wrap">
+          <p class="overline">Plans</p>
+          <h2>Two plans. Flat fees.</h2>
+          <p class="intro">
+            Both are a 12-month minimum. Prepay is 2 months free versus monthly.
+            No percentage of an award or of E-rate funding. No checkout on this page.
+          </p>
+          <div class="plans">
+            <article class="plan">
+              <h3>Fire and EMS grants</h3>
               <p class="amt">$149<span class="per">/ month</span></p>
               <p class="fine">12-month minimum, or $1,490/yr — 2 months free versus monthly.</p>
-              <a class="btn btn-primary" data-intake href="#top">Get a free grant readiness check + 5 matched grants</a>
-            </div>
-            <div>
               <ul class="includes">
                 <li><strong>1 federal application a year</strong> — FEMA AFG, SAFER, or FP&amp;S.</li>
                 <li><strong>1 state, corporate, or foundation application a year.</strong></li>
@@ -428,28 +463,45 @@
                 About $495 for each extra federal application.
                 About $149 for each extra smaller application.
               </p>
-            </div>
-          </article>
+              <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
+            </article>
+            <article class="plan">
+              <h3>E-rate filing</h3>
+              <p class="amt">$129<span class="per">/ month</span></p>
+              <p class="fine">12-month minimum, or $1,290/yr — 2 months free versus monthly.</p>
+              <ul class="includes">
+                <li><strong>Form 470</strong> and the 28-day competitive bidding wait.</li>
+                <li><strong>Form 471</strong> application.</li>
+                <li><strong>PIA review</strong> questions from USAC.</li>
+                <li><strong>Form 486</strong>, plus BEAR and SPI invoicing.</li>
+                <li><strong>Changes, appeals, audit records, and next-year planning.</strong></li>
+              </ul>
+              <p class="addons">
+                <strong>You stay the applicant</strong> and the EPC account administrator. We don’t sell internet service.
+              </p>
+              <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
+            </article>
+          </div>
           <p class="plan-note">
-            The readiness check is free and does not start the 12 months.
-            We confirm the term with you before you enroll.
+            The funding check is free and does not start the 12 months.
+            For a fire department it includes five matched grants. We confirm which plan fits before you enroll.
           </p>
         </div>
       </section>
 
-      <aside class="guide band-tint" aria-label="Grant readiness check">
+      <aside class="guide" aria-label="Free funding check">
         <div class="wrap guide-inner">
-          <p>See five matched grants before you commit to a year.</p>
-          <a class="btn btn-primary" data-intake href="#top">Get a free grant readiness check + 5 matched grants</a>
+          <p>Not sure which plan fits? Start with a free funding check.</p>
+          <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
         </div>
       </aside>
 
       <section id="who">
         <div class="wrap">
           <p class="overline">Who it’s for</p>
-          <h2>Departments without a grant office</h2>
+          <h2>Built for small staffs</h2>
           <p class="intro">
-            The desk is built for the person who answers calls and also has to find the money.
+            The desk is for the person who has the filing to do and no office that does it for them.
           </p>
           <ul class="who-grid">
             <li>
@@ -468,11 +520,18 @@
               <h3>Rural EMS</h3>
               <p>Long miles, a small crew, and the same need for apparatus, gear, and staffing money.</p>
             </li>
+            <li>
+              <h3>Small libraries</h3>
+              <p>A director or a clerk who also has to file E-rate.</p>
+            </li>
+            <li>
+              <h3>Private and charter schools</h3>
+              <p>A small school that needs the yearly E-rate cycle filed, and does not buy internet from us.</p>
+            </li>
           </ul>
           <p class="later">
             <strong>Coming later:</strong>
-            rural libraries, small nonprofits, schools, and small towns.
-            Fire and EMS come first.
+            small nonprofits and small towns.
           </p>
         </div>
       </section>
@@ -483,7 +542,7 @@
           <h2>A small desk, run by Brian</h2>
           <div class="note-grid">
             <p>
-              Indigo Orca is a founder-led grant desk for departments that do not have a grant writer on staff.
+              Indigo Orca is one funding desk, run by Brian, for departments, rural EMS, small libraries, and private and charter schools that do not have a filing office.
               You are not handed to an account team.
             </p>
             <div class="founder">
@@ -495,11 +554,11 @@
               </p>
             </div>
             <p>
-              The work is <strong>AI-assisted</strong>. We use it to search and to draft faster.
-              A person still builds each application with you. The plan covers two a year. Someone from your department reads each draft before it goes anywhere.
+              Grant drafts are <strong>AI-assisted</strong>. We use it to search and to draft faster, and a person still builds each of the two applications with you.
+              E-rate is the yearly filing cycle, prepared with you. Someone at the school or library certifies and submits.
             </p>
             <p>
-              We are not a law firm. We do not give legal advice, and we do not promise an award.
+              We are not a law firm. We do not give legal advice, we do not sell internet service, and we do not promise funding.
               If a question belongs to your counsel, your auditor, or the funder, we will say so.
             </p>
           </div>
@@ -509,30 +568,30 @@
       <section id="faq">
         <div class="wrap">
           <p class="overline">Questions</p>
-          <h2>Questions departments ask</h2>
+          <h2>Questions people ask</h2>
           <div class="faq-list">
             <div class="faq-item">
               <h3>Do you take a percentage of the award?</h3>
               <p>
-                No. Indigo Orca does not charge contingency fees. The plan is $149 a month, or $1,490/yr — 2 months free versus monthly. We never take a percentage of a grant award.
+                No. Both plans are flat fees. Fire and EMS is $149 a month, or $1,490/yr — 2 months free versus monthly. E-rate is $129 a month, or $1,290/yr — 2 months free versus monthly. We never take a percentage of a grant award or of E-rate funding.
               </p>
             </div>
             <div class="faq-item">
               <h3>Who submits the application, and who owns it?</h3>
               <p>
-                A member of your department reviews and submits every application. The department owns the application, the award if one is made, and the relationship with the funder. We draft with you. We do not submit in your place.
+                The applicant reviews, submits and owns every filing. For a fire department, a member of the department submits the grant and the department owns it. For E-rate, the school or library stays the applicant and the EPC account administrator, and someone there certifies and submits. We prepare the work with you. We do not submit in your place.
               </p>
             </div>
             <div class="faq-item">
               <h3>What do you need from us?</h3>
               <p>
-                A person at the department we can work with. A plain description of the department — volunteer, combination, or career, and what you hope to fund. Someone who will read the draft and submit it. Prior applications help if you have them. You do not need a finished narrative to ask for the readiness check.
+                A person we can work with, and someone who will read the draft and submit it. For fire and EMS, a plain description of the department and what you hope to fund. Prior applications help if you have them. For E-rate, access to the EPC account stays with the school or library. You do not need a finished filing to ask for the funding check.
               </p>
             </div>
             <div class="faq-item">
               <h3>Do you guarantee an award?</h3>
               <p>
-                No. Funders decide. The plan drafts two applications a year for grants you qualify for, and your department can stand behind those drafts. An award is never promised, and a denial is not a reason we keep a share of anything — there is no share.
+                No. Funders decide. The fire plan drafts two applications a year. The E-rate plan prepares the yearly filing cycle. Funding is never promised, and a denial is not a reason we keep a share of anything — there is no share.
               </p>
             </div>
             <div class="faq-item">
@@ -551,9 +610,26 @@
             <div class="faq-item">
               <h3>What is the 12-month minimum, and how do we cancel?</h3>
               <p>
-                The plan is a 12-month minimum: $149 a month, or $1,490/yr paid up front — 2 months free versus monthly. The free readiness check does not start that term. The 12 months start only when you agree to the plan. During the term, the commitment stands. When the 12 months are over, email
+                Both plans have a 12-month minimum. Fire and EMS is $149 a month, or $1,490/yr paid up front — 2 months free versus monthly. E-rate is $129 a month, or $1,290/yr paid up front — 2 months free versus monthly. The free funding check does not start that term. The 12 months start only when you agree to a plan. During the term, the commitment stands. When the 12 months are over, email
                 <a href="mailto:brian@indigoorca.com">brian@indigoorca.com</a>
                 and you can end it. We confirm the end date in writing. Leaving does not create a percentage owed on any award.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>Do you sell internet service?</h3>
+              <p>
+                No. The E-rate plan is filing and support. The school or library chooses the provider through its own competitive bid. We don’t sell connectivity, and we don’t take a percentage of the discount.
+              </p>
+            </div>
+            <div class="faq-item">
+              <h3>When is the FY2027 E-rate filing window?</h3>
+              <p>
+                USAC has said the FY2027 Form 471 filing window will open in January 2027. It has not posted the exact open and close dates. The window typically opens in January and closes in late March. We’ll confirm the dates once USAC announces them.
+                See the
+                <a href="https://www.usac.org/wp-content/uploads/e-rate/documents/Monthly_News_Brief/2026/News-Brief-2026-11-19.pdf">November 19, 2026 E-Rate News Brief</a>
+                and
+                <a href="https://www.usac.org/e-rate/applicant-process/applying-for-discounts/fcc-form-471-filing/">USAC’s Form 471 page</a>,
+                which says the exact dates are announced each year before the window.
               </p>
             </div>
             <div class="faq-item">
@@ -569,11 +645,11 @@
       <section id="start" class="band-tint">
         <div class="wrap">
           <p class="overline">Start here</p>
-          <h2>Get a free grant readiness check</h2>
+          <h2>Get a free funding check</h2>
           <p>
-            Tell us about the department. We come back with a readiness check and five matched grants, and we say whether the plan is a fit. Those five are matches. Drafting is the plan: two applications a year. There is no payment on this form.
+            Tell us whether you need fire grants or E-rate. For a fire department, the check includes five matched grants. Those are matches. The fire plan drafts two applications a year. For a library or school, we look at where you are in the E-rate cycle. There is no payment on this form.
           </p>
-          <a class="btn btn-primary" data-intake href="#top">Get a free grant readiness check + 5 matched grants</a>
+          <a class="btn btn-primary" data-intake href="#top">Get a free funding check</a>
           <p class="reassure">
             Or write Brian directly at <a href="mailto:brian@indigoorca.com">brian@indigoorca.com</a>.
           </p>
@@ -584,10 +660,10 @@
     <footer class="site">
       <div class="wrap footer-inner">
         <div>
-          <p><strong style="color: var(--ink);">Indigo Orca</strong> — a grant desk for volunteer fire departments and rural EMS.</p>
+          <p><strong style="color: var(--ink);">Indigo Orca</strong> — a funding desk for volunteer fire departments, rural EMS, small libraries, and private and charter schools.</p>
           <p><a href="mailto:brian@indigoorca.com">brian@indigoorca.com</a></p>
           <p>
-            This is not legal advice. Indigo Orca is not a law firm, and nothing on this page is legal, tax, or financial advice. Award decisions belong to the funders. We do not charge a percentage of any award.
+            This is not legal advice. Indigo Orca is not a law firm, and nothing on this page is legal, tax, or financial advice. Award and funding decisions belong to the funders. We do not charge a percentage of any award or of E-rate funding, and we do not sell internet service.
           </p>
         </div>
         <p><a href="https://indigoorca.com">indigoorca.com</a></p>
